@@ -26,11 +26,19 @@ export function assetUrl(path) {
   return (import.meta.env?.BASE_URL ?? '/') + path;
 }
 
-export function selectProducts(products, { query = '', category = '', sort = '' } = {}) {
-  const name = query.trim().toLocaleLowerCase('ru-RU');
+function searchText(value) {
+  return value.trim().toLocaleLowerCase('ru-RU').replaceAll('ё', 'е');
+}
+
+export function selectProducts(products, filters = {}) {
+  const { query = '', category, sort, inStock, minPrice, maxPrice } = filters;
+  const name = searchText(query);
   const matches = products.filter(product =>
-    product.title.toLocaleLowerCase('ru-RU').includes(name) &&
-    (!category || product.category === category),
+    searchText(product.title).includes(name) &&
+    (!category || product.category === category) &&
+    (!inStock || product.isAvailable) &&
+    (!minPrice || product.price >= Number(minPrice)) &&
+    (!maxPrice || product.price <= Number(maxPrice)),
   );
 
   switch (sort) {
@@ -43,4 +51,29 @@ export function selectProducts(products, { query = '', category = '', sort = '' 
     default:
       return matches;
   }
+}
+
+function priceParam(value) {
+  return /^\d{1,8}$/.test(value) ? value : '';
+}
+
+export function readFilters(params) {
+  const category = params.get('category');
+  const sort = params.get('sort');
+  return {
+    query: params.get('q') ?? '',
+    category: Object.hasOwn(categories, category) ? category : '',
+    sort: Object.hasOwn(sortOptions, sort) ? sort : '',
+    inStock: params.get('stock') === '1',
+    minPrice: priceParam(params.get('min')),
+    maxPrice: priceParam(params.get('max')),
+  };
+}
+
+export function paginate(products, requestedPage, pageSize = 6) {
+  const pageCount = Math.ceil(products.length / pageSize);
+  const number = Number(requestedPage);
+  const page = Number.isSafeInteger(number) && number > 0 && number <= pageCount ? number : 1;
+  const start = (page - 1) * pageSize;
+  return { page, pageCount, items: products.slice(start, start + pageSize) };
 }

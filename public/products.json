@@ -20,7 +20,8 @@
     "category": "run",
     "price": 1590,
     "isAvailable": true,
-    "image": "images/sports-tshirt.webp",
+    "image": "images/catalog/sports-tshirt.webp",
+    "detailImage": "images/sports-tshirt.webp",
     "alt": "Чёрная спортивная футболка",
     "description": "Футболка для тренировок, бега и повседневной активности.",
     "specs": {
@@ -34,7 +35,8 @@
     "category": "train",
     "price": 4990,
     "isAvailable": true,
-    "image": "images/dumbbells.webp",
+    "image": "images/catalog/dumbbells.webp",
+    "detailImage": "images/dumbbells.webp",
     "alt": "Набор разборных гантелей",
     "description": "Разборный набор для домашних силовых тренировок.",
     "specs": {
@@ -48,7 +50,8 @@
     "category": "train",
     "price": 890,
     "isAvailable": true,
-    "image": "images/fitness-bands.webp",
+    "image": "images/catalog/fitness-bands.webp",
+    "detailImage": "images/fitness-bands.webp",
     "alt": "Набор разноцветных фитнес-резинок",
     "description": "Эластичные ленты для разминки и упражнений с сопротивлением.",
     "specs": {
@@ -62,7 +65,8 @@
     "category": "train",
     "price": 2990,
     "isAvailable": false,
-    "image": "images/boxing-gloves.webp",
+    "image": "images/catalog/boxing-gloves.webp",
+    "detailImage": "images/boxing-gloves.webp",
     "alt": "Чёрные боксёрские перчатки",
     "description": "Перчатки для тренировок по боксу и работе на мешке.",
     "specs": {
@@ -76,7 +80,8 @@
     "category": "train",
     "price": 2490,
     "isAvailable": true,
-    "image": "images/football.webp",
+    "image": "images/catalog/football.webp",
+    "detailImage": "images/football.webp",
     "alt": "Футбольный мяч белого цвета",
     "description": "Мяч для тренировок, игр на поле и активного отдыха.",
     "specs": {
@@ -90,7 +95,8 @@
     "category": "outdoor",
     "price": 3990,
     "isAvailable": true,
-    "image": "images/windbreaker.webp",
+    "image": "images/catalog/windbreaker.webp",
+    "detailImage": "images/windbreaker.webp",
     "alt": "Спортивная ветровка тёмного цвета",
     "description": "Лёгкая куртка для пробежек и занятий на открытом воздухе.",
     "specs": {
@@ -104,7 +110,8 @@
     "category": "outdoor",
     "price": 4990,
     "isAvailable": true,
-    "image": "images/backpack.webp",
+    "image": "images/catalog/backpack.webp",
+    "detailImage": "images/backpack.webp",
     "alt": "Тактический рюкзак защитного цвета",
     "description": "Рюкзак для поездок, тренировок и прогулок на природе.",
     "specs": {
@@ -118,7 +125,8 @@
     "category": "outdoor",
     "price": 990,
     "isAvailable": true,
-    "image": "images/water-bottle.webp",
+    "image": "images/catalog/water-bottle.webp",
+    "detailImage": "images/water-bottle.webp",
     "alt": "Спортивная бутылка для воды",
     "description": "Многоразовая бутылка для воды во время тренировки и прогулки.",
     "specs": {
@@ -132,7 +140,8 @@
     "category": "recovery",
     "price": 1290,
     "isAvailable": true,
-    "image": "images/foam-roller.webp",
+    "image": "images/catalog/foam-roller.webp",
+    "detailImage": "images/foam-roller.webp",
     "alt": "Чёрный массажный ролл",
     "description": "Ролл для самомассажа после физической нагрузки.",
     "specs": {

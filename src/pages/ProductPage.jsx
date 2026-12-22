@@ -1,8 +1,8 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { getProductById } from '../api/productsApi.js';
 import { DataState } from '../components/DataState.jsx';
 import { AddToCartButton, FavoriteButton } from '../components/ProductActions.jsx';
-import { ProductImage } from '../components/ProductImage.jsx';
+import { ProductGallery } from '../components/ProductGallery.jsx';
 import { useApiResource } from '../hooks/useApiResource.js';
 import { categories, money } from '../utils/productUtils.js';
 
@@ -22,10 +22,7 @@ function ProductDetails({ productId, shopping }) {
 
   return (
     <article className="product-detail">
-      <div className="product-detail__media">
-        <ProductImage image={product.image} alt={product.alt} loading="eager"
-          sizes="(min-width: 850px) 46vw, 90vw" />
-      </div>
+      <ProductGallery key={product.id} product={product} />
       <div className="product-detail__info">
         <p className="product-detail__category">
           <Link to={`/catalog?category=${product.category}`}>{categories[product.category]}</Link>
@@ -62,10 +59,12 @@ function ProductDetails({ productId, shopping }) {
 
 export function ProductPage({ catalog, shopping }) {
   const { productId } = useParams();
+  const { state } = useLocation();
+  const catalogUrl = { pathname: '/catalog', search: state?.catalogSearch ?? '' };
 
   return (
     <section className="container page">
-      <Link to="/catalog" className="back-link">← Назад в каталог</Link>
+      <Link to={catalogUrl} className="back-link">← Назад в каталог</Link>
       {catalog.status === 'ready'
         ? <ProductDetails productId={productId} shopping={shopping} />
         : <DataState resource={catalog} />}

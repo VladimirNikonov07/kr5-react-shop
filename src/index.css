@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --dark: #171b16;
-  --ink: #1b211a;
-  --muted: #596356;
-  --lime: #d7f05a;
-  --lime-hover: #c3e044;
-  --paper: #f5f6f1;
+  --dark: #101111;
+  --ink: #131414;
+  --muted: #59605f;
+  --lime: #c3f945;
+  --lime-hover: #aae72d;
+  --paper: #f5f6f7;
   --white: #fff;
-  --line: #dfe3d9;
+  --line: #e0e3e3;
   --danger: #a32a25;
-  --radius: 10px;
-  --width: 1180px;
+  --radius: 12px;
+  --width: 1264px;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--white);
   font: 16px/1.5 Arial, Helvetica, sans-serif;
 }
 
@@ -20,6 +20,7 @@
 
 html { scroll-padding-top: 114px; }
 body { margin: 0; }
+svg { display: block; flex-shrink: 0; }
 #root { display: flex; min-height: 100vh; flex-direction: column; }
 main { flex: 1; }
 img { display: block; max-width: 100%; }
@@ -54,7 +55,7 @@ h1, h2, h3 { line-height: 1.12; }
 .skip-link:focus { transform: none; }
 
 @media (min-width: 760px) {
-  .container { width: min(calc(100% - 56px), var(--width)); }
+  .container { width: min(calc(100% - 9vw), var(--width)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

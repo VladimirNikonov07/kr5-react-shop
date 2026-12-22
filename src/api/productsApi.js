@@ -2,15 +2,19 @@ import { assetUrl, categories } from '../utils/productUtils.js';
 
 let productsRequest;
 
+function isImagePath(path) {
+  return typeof path === 'string' && /^images\/(?:[\w-]+\/)*[\w-]+\.(webp|png|jpe?g)$/.test(path);
+}
+
 function isProduct(product) {
   return Number.isSafeInteger(product?.id) && product.id > 0 &&
     typeof product.title === 'string' && product.title.trim().length > 0 &&
-    Object.hasOwn(categories, product.category) &&
+    typeof product.category === 'string' && Object.hasOwn(categories, product.category) &&
     Number.isSafeInteger(product.price) && product.price >= 0 &&
     typeof product.isAvailable === 'boolean' &&
-    typeof product.image === 'string' && product.image.startsWith('images/') &&
+    isImagePath(product.image) && (!Object.hasOwn(product, 'detailImage') || isImagePath(product.detailImage)) &&
     typeof product.alt === 'string' &&
-    typeof product.description === 'string' &&
+    typeof product.description === 'string' && product.description.trim().length > 0 &&
     product.specs && typeof product.specs === 'object' && !Array.isArray(product.specs) &&
     Object.values(product.specs).length > 0 &&
     Object.values(product.specs).every(value => typeof value === 'string');
