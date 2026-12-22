@@ -13,7 +13,7 @@ function PromoForm({ promo, onApplyPromo }) {
   function onSubmit(event) {
     event.preventDefault();
     if (code.trim().toUpperCase() === PROMO_CODE) onApplyPromo(PROMO_CODE);
-    else setError('Проверь промокод. Для учебного заказа действует SPORT10.');
+    else setError('Промокод не найден. Попробуй SPORT10.');
   }
 
   if (promo) {

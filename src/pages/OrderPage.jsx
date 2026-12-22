@@ -51,6 +51,13 @@ function OrderForm({ products, totals, fromCart, defaultProduct, onOrderComplete
     if (result) resultElement.current?.focus();
   }, [result]);
 
+  function clearDraft() {
+    setValues({ ...emptyOrder, productId: defaultProduct });
+    setErrors({});
+    setResult('');
+    setSendError('');
+  }
+
   function updateField(event) {
     const { name, type, value, checked } = event.target;
     const updated = { ...values, [name]: type === 'checkbox' ? checked : value };
@@ -133,7 +140,7 @@ function OrderForm({ products, totals, fromCart, defaultProduct, onOrderComplete
         </div>
       ) : (
         <div className={fromCart ? 'checkout-layout' : 'order-layout'}>
-          <form className="order-form" noValidate onSubmit={onSubmit}>
+          <form className="order-form" noValidate onSubmit={onSubmit} aria-busy={submitting}>
             <fieldset disabled={submitting}>
               <legend>Контактные данные</legend>
               <div className="form-grid">
@@ -171,9 +178,12 @@ function OrderForm({ products, totals, fromCart, defaultProduct, onOrderComplete
               </label>
               {errors.consent && <p className="field-error" id="order-consent-error">{errors.consent}</p>}
               {sendError && <p className="field-error" role="alert">{sendError}</p>}
-              <button className="button" type="submit">
-                {submitting ? 'Подготавливаем…' : 'Отправить заявку'}
-              </button>
+              <div className="form-actions">
+                <button className="button" type="submit">
+                  {submitting ? 'Подготавливаем…' : 'Отправить заявку'}
+                </button>
+                <button className="text-button" type="button" onClick={clearDraft}>Очистить форму</button>
+              </div>
             </fieldset>
           </form>
 
@@ -208,7 +218,7 @@ export function OrderPage({ catalog, totals, onOrderComplete }) {
     <section className="container page">
       <header className="page-heading">
         <h1>Заявка</h1>
-        <p>Учебная форма. Черновик сохраняется в этом браузере.</p>
+        <p>Черновик хранится в этом браузере. Учебная заявка не отправляется на сервер.</p>
       </header>
       {catalog.status === 'ready'
         ? <OrderForm key={fromCart ? 'cart' : defaultProduct} products={products} totals={totals}

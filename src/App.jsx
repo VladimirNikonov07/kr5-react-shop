@@ -26,21 +26,24 @@ function readFavorites() {
 
 export default function App() {
   const [cart, setCart] = useState(() => normalizeCart(readStorage(CART_KEY)));
-  const [favoriteIds, setFavoriteIds] = useState(readFavorites);
+  const [savedIds, setSavedIds] = useState(readFavorites);
   const catalog = useApiResource(getProducts);
+  const favoriteIds = savedIds.filter(id => catalog.data?.some(item => item.id === id));
   const totals = getTotals(cart, catalog.data ?? []);
   const { pathname } = useLocation();
 
   useEffect(() => writeStorage(CART_KEY, cart), [cart]);
-  useEffect(() => writeStorage(FAVORITES_KEY, favoriteIds), [favoriteIds]);
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => writeStorage(FAVORITES_KEY, savedIds), [savedIds]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   function onQuantity(product, delta) {
     if (product.isAvailable) setCart(current => changeQuantity(current, product.id, delta));
   }
 
   function onFavorite(id) {
-    setFavoriteIds(current => current.includes(id)
+    setSavedIds(current => current.includes(id)
       ? current.filter(item => item !== id)
       : [...current, id]);
   }
